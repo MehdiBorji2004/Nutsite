@@ -9,6 +9,7 @@ from .models import ContactMessage, FactoryImage
 from products.models import Product
 from news.models import NewsItem
 
+from django.db import connection
 
 def trusted_client_ip(group, request):
     # X-Real-IP must be overwritten by the trusted reverse proxy.
@@ -19,6 +20,9 @@ def trusted_client_ip(group, request):
 
 def home(request):
     print("========== HOME VIEW REACHED ==========", flush=True)
+
+    print("DB PATH:", connection.settings_dict["NAME"])
+    print("PRODUCTS TABLE:", "products_product" in connection.introspection.table_names())
 
     try:
         featured_qs = Product.objects.filter(
