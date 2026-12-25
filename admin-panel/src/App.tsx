@@ -458,6 +458,7 @@ export default function App() {
         unread={unread}
         collapsed={collapsed}
         open={sidebarOpen}
+        brand_logo={data.settings.logo}
         onNavigate={choosePage}
         onClose={() => setSidebarOpen(false)}
       />
