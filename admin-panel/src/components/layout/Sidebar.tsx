@@ -40,9 +40,9 @@ export default function Sidebar({
           <img
             src={brand_logo || ""}
             alt="لوگوی آقامحمدزاده"
-            onError={(event) => {
-              event.currentTarget.hidden = true;
-            }}
+            // onError={(event) => {
+            //   event.currentTarget.hidden = true;
+            // }}
           />
           {/* <Wheat className="brand-fallback" size={24} /> */}
         </div>
