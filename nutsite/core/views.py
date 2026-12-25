@@ -19,10 +19,6 @@ def trusted_client_ip(group, request):
 
 
 def home(request):
-    print("========== HOME VIEW REACHED ==========", flush=True)
-
-    print("DB PATH:", connection.settings_dict["NAME"])
-    print("PRODUCTS TABLE:", "products_product" in connection.introspection.table_names())
 
     try:
         featured_qs = Product.objects.filter(
@@ -31,7 +27,6 @@ def home(request):
 
         featured_products = list(featured_qs[:10])
 
-        print("========== PRODUCTS QUERY SUCCESSFUL ==========", flush=True)
 
         needed = 10 - len(featured_products)
 
@@ -47,13 +42,11 @@ def home(request):
             NewsItem.objects.filter(is_published=True)[:3]
         )
 
-        print("========== NEWS QUERY SUCCESSFUL ==========", flush=True)
 
         factory_images = list(
             FactoryImage.objects.filter(is_active=True)[:4]
         )
 
-        print("========== FACTORY IMAGES QUERY SUCCESSFUL ==========", flush=True)
 
         return render(
             request,
