@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import type { NavigationItem, PageId } from "../../types";
 import { money } from "../../utils/format";
+import { useAdminData } from "../../modules/app/hooks/useAdminData";
 
 interface SidebarProps {
   items: NavigationItem[];
@@ -29,6 +30,10 @@ export default function Sidebar({
   onNavigate,
   onClose,
 }: SidebarProps) {
+  const {
+    data: { settings },
+  } = useAdminData();
+
   return (
     <aside
       className={`sidebar ${open ? "sidebar-open" : ""} ${collapsed ? "sidebar-collapsed" : ""}`}
@@ -36,7 +41,7 @@ export default function Sidebar({
       <div className="brand-area">
         <div className="brand-mark">
           <img
-            src="/assets/brand-logo.png"
+            src={settings.logo || "/assets/brand-logo.png"}
             alt="لوگوی آقامحمدزاده"
             onError={(event) => {
               event.currentTarget.hidden = true;
