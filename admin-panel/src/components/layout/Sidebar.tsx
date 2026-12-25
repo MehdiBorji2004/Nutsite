@@ -34,6 +34,9 @@ export default function Sidebar({
     data: { settings },
   } = useAdminData();
 
+  console.log("settings:", settings);
+  console.log("logo url:", settings.logo);
+
   return (
     <aside
       className={`sidebar ${open ? "sidebar-open" : ""} ${collapsed ? "sidebar-collapsed" : ""}`}
