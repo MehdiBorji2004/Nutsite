@@ -6,16 +6,16 @@ upstream nutsite_django {
 
 server {
     listen 80;
-    server_name example.com www.example.com;
+    server_name tatlinuts.ir www.tatlinuts.ir;
     return 301 https://$host$request_uri;
 }
 
 server {
     listen 443 ssl http2;
-    server_name example.com www.example.com;
+    server_name tatlinuts.ir www.tatlinuts.ir;
 
-    ssl_certificate     /etc/letsencrypt/live/example.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
+    ssl_certificate     /etc/letsencrypt/live/tatlinuts.ir/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/tatlinuts.ir/privkey.pem;
 
     client_max_body_size 5m;
 
