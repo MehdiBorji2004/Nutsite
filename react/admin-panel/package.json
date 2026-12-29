@@ -1,0 +1,39 @@
+{
+  "name": "aghamohammadzadeh-admin",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "type-check": "tsc --noEmit",
+    "build": "npm run type-check && vite build",
+    "preview": "vite preview",
+    "audit": "npm audit --omit=dev",
+    "audit:all": "npm audit",
+    "source-check": "node scripts/source-check.mjs",
+    "test:unit": "node --test scripts/unit-tests.mjs scripts/service-tests.mjs",
+    "validate": "npm run source-check && npm run test:unit && npm run type-check && npm run type-check:e2e && npm run build",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:report": "playwright show-report",
+    "type-check:e2e": "tsc --noEmit -p tsconfig.playwright.json"
+  },
+  "dependencies": {
+    "lucide-react": "0.577.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "@vitejs/plugin-react": "4.7.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

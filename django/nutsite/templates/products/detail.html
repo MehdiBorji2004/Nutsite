@@ -1,0 +1,111 @@
+<!-- prettier-ignore -->
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ product.name }} | خشکبار آقامحمدزاده{% endblock %}
+{% block meta_description %}{{ product.short_desc|default:product.name }}{% endblock %}
+
+{% block content %}
+<main>
+    <section class="scene">
+        <div class="site-wrap">
+            <div class="reveal" style="margin-bottom: 20px">
+                <a
+                    href="{% url 'product_list' %}"
+                    style="
+                        text-decoration: none;
+                        color: #8d6a35;
+                        font-weight: 700;
+                    "
+                    >← بازگشت به محصولات</a
+                >
+            </div>
+
+            <div
+                style="
+                    display: grid;
+                    grid-template-columns: repeat(12, minmax(0, 1fr));
+                    gap: 20px;
+                    align-items: start;
+                "
+            >
+                <div class="reveal" style="grid-column: span 6">
+                    <div class="tilt-card rot-1">
+                        <img
+                            src="{{ product.image.url }}"
+                            alt="{{ product.name }}"
+                            style="
+                                width: 100%;
+                                height: 520px;
+                                object-fit: cover;
+                            "
+                        />
+                    </div>
+                </div>
+
+                <div class="reveal" style="grid-column: span 6">
+                    <p class="kicker">{{ product.category.name }}</p>
+                    <h1
+                        class="hero-title"
+                        style="
+                            font-size: clamp(1.8rem, 3.8vw, 3.8rem);
+                            margin-top: 8px;
+                        "
+                    >
+                        <span class="gold-noise">{{ product.name }}</span>
+                    </h1>
+
+                    {% if product.short_desc %}
+                    <p class="hero-sub" style="margin-top: 12px">
+                        {{ product.short_desc }}
+                    </p>
+                    {% endif %} {% if product.full_desc %}
+                    <div
+                        class="prod-card reveal"
+                        style="padding: 14px; margin-top: 16px"
+                    >
+                        <p style="margin: 0; color: #5f584f; line-height: 2.1">
+                            {{ product.full_desc|linebreaksbr }}
+                        </p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="bg-word">DETAIL</div>
+    </section>
+
+    <section class="scene" style="padding-top: 0">
+        <div class="site-wrap">
+            <div class="section-head reveal">
+                <h2>محصولات مرتبط</h2>
+            </div>
+
+            {% if related_products %}
+            <div class="products-grid">
+                {% for rp in related_products %}
+                <a
+                    href="{% url 'product_detail' rp.slug %}"
+                    class="prod-card reveal {% cycle 'span-4 rot-1' 'span-4 rot-2' 'span-4 rot-3' %}"
+                >
+                    <img src="{{ rp.image.url }}" alt="{{ rp.name }}" />
+                    <div class="meta">
+                        <div class="cat">{{ rp.category.name }}</div>
+                        <h3>{{ rp.name }}</h3>
+                        {% if rp.short_desc %}
+                        <p class="line-clamp-2">{{ rp.short_desc }}</p>
+                        {% endif %}
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="prod-card" style="padding: 20px">
+                محصول مرتبطی ثبت نشده است.
+            </div>
+            {% endif %}
+        </div>
+    </section>
+</main>
+
+{% endblock %}

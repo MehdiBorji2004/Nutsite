@@ -1,0 +1,106 @@
+{% load security_tags %}
+{% load jformat %} {% load persian_tools %}
+<!-- prettier-ignore -->
+<footer class="site-footer">
+    <div class="site-wrap footer-contact-wrap">
+        <!-- Contact Card -->
+        <section class="contact-card">
+  <h4 class="contact-title">اطلاعات تماس</h4>
+
+  <div class="contact-chips">
+    <!-- phone 1 -->
+    <div class="contact-chip">
+      <div class="text">
+        <p class="label">تلفن ۱</p>
+        <p class="value">{{ site.phone_1|fa_num }}</p>
+      </div>
+      <span class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.63a2 2 0 0 1-.45 2.11L8 9.91a16 16 0 0 0 6.09 6.09l1.45-1.24a2 2 0 0 1 2.11-.45c.85.3 1.73.51 2.63.63A2 2 0 0 1 22 16.92z"/>
+        </svg>
+      </span>
+    </div>
+
+    <!-- phone 2 -->
+    {% if site.phone_2 %}
+    <div class="contact-chip">
+      <div class="text">
+        <p class="label">تلفن ۲</p>
+        <p class="value">{{ site.phone_2|fa_num }}</p>
+      </div>
+      <span class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.63a2 2 0 0 1-.45 2.11L8 9.91a16 16 0 0 0 6.09 6.09l1.45-1.24a2 2 0 0 1 2.11-.45c.85.3 1.73.51 2.63.63A2 2 0 0 1 22 16.92z"/>
+        </svg>
+      </span>
+    </div>
+    {% endif %}
+
+    <!-- address -->
+    <div class="contact-chip contact-chip-wide address">
+      <div class="text">
+        <p class="label">آدرس</p>
+        <p class="value">{{ site.address|default:"—" }}</p>
+      </div>
+      <span class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
+          <circle cx="12" cy="10" r="3.2" stroke-width="1.8"/>
+        </svg>
+      </span>
+    </div>
+
+    <!-- instagram -->
+    {% if site.instagram %}
+    <div class="contact-chip contact-chip-wide">
+      <div class="text">
+        <p class="label">اینستاگرام</p>
+        <p class="value">
+          <a href="{{ site.instagram }}" target="_blank" rel="noopener noreferrer">
+            {{ site.instagram|cut:"https://instagram.com/"|cut:"https://www.instagram.com/"|cut:"/" }}@
+          </a>
+        </p>
+      </div>
+      <span class="contact-icon instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke-width="1.8"/>
+          <circle cx="12" cy="12" r="3.8" stroke-width="1.8"/>
+          <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+        <!-- Map Card -->
+        <section class="map-card">
+            <h4 class="contact-title">موقعیت روی نقشه</h4>
+
+            {% if site.map_embed %}
+            <div class="map-frame">
+                {{ site.map_embed|safe_map_embed }}
+
+                <!-- clickable overlay -->
+                <a
+                    href="{% url 'contact' %}#map"
+                    class="map-overlay-link"
+                    aria-label="رفتن به نقشه تعاملی در صفحه تماس"
+                ></a>
+
+                <span class="map-badge">مشاهده نقشه تعاملی</span>
+            </div>
+            {% else %}
+            <div class="map-empty">نقشه ثبت نشده است.</div>
+            {% endif %}
+        </section>
+    </div>
+
+    <div class="site-wrap footer-bottom">
+        <span>© تمامی حقوق برای خشکبار آقامحمدزاده محفوظ است.</span>
+        <span>طراحی و توسعه توسط تیم علی مقیمی</span>
+    </div>
+</footer>

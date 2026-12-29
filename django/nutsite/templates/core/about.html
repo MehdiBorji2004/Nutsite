@@ -1,0 +1,155 @@
+<!-- prettier-ignore -->
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}درباره ما | خشکبار آقامحمدزاده{% endblock %}
+{% block meta_description %}معرفی شرکت، کارخانه و مسیر رشد خشکبار آقامحمدزاده{% endblock %}
+
+{% block content %}
+
+<main>
+    <section class="scene">
+        <div
+            class="site-wrap"
+            style="
+                display: grid;
+                grid-template-columns: repeat(12, minmax(0, 1fr));
+                gap: 24px;
+                align-items: center;
+            "
+        >
+            <div class="reveal" style="grid-column: span 7">
+                <p class="kicker">ABOUT THE BRAND</p>
+                <h1
+                    class="hero-title"
+                    style="font-size: clamp(1.9rem, 4.8vw, 4.4rem)"
+                >
+                    ما فقط خشکبار عرضه نمی‌کنیم،
+                    <span class="gold-noise">اعتماد عرضه می‌کنیم</span>
+                </h1>
+
+                {% if site.about_short %}
+                <p class="hero-sub">{{ site.about_short }}</p>
+                {% else %}
+                <p class="hero-sub">
+                    خشکبار آقامحمدزاده با تکیه بر انتخاب دقیق مواد اولیه، فرآوری
+                    اصولی و بسته‌بندی حرفه‌ای، مسیر خود را بر پایه کیفیت پایدار
+                    و رضایت مشتریان بنا کرده است.
+                </p>
+                {% endif %}
+            </div>
+
+            <div class="reveal" style="grid-column: span 5">
+                <div class="tilt-card rot-2">
+                    <img
+                        src="{% static 'images/factory-1.jpg' %}"
+                        alt="کارخانه"
+                        style="width: 100%; height: 420px; object-fit: cover"
+                    />
+                </div>
+            </div>
+        </div>
+        <div class="bg-word">ABOUT</div>
+    </section>
+
+    <section class="scene" style="padding-top: 0">
+        <div class="site-wrap">
+            <div class="section-head reveal">
+                <h2>ارزش‌های کلیدی</h2>
+            </div>
+
+            <div class="products-grid">
+                <div class="prod-card reveal span-4">
+                    <div class="meta">
+                        <div class="cat">VALUE 01</div>
+                        <h3>کیفیت‌محوری</h3>
+                        <p>
+                            کنترل دقیق کیفیت در تمام مراحل تامین، فرآوری و
+                            بسته‌بندی.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="prod-card reveal span-4">
+                    <div class="meta">
+                        <div class="cat">VALUE 02</div>
+                        <h3>اصالت در تامین</h3>
+                        <p>
+                            انتخاب مواد اولیه ممتاز با رویکرد ثبات در کیفیت
+                            نهایی محصول.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="prod-card reveal span-4">
+                    <div class="meta">
+                        <div class="cat">VALUE 03</div>
+                        <h3>همکاری بلندمدت</h3>
+                        <p>
+                            تمرکز بر ایجاد رابطه پایدار و حرفه‌ای با مشتریان و
+                            شرکای تجاری.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="scene" style="padding-top: 0">
+        <div
+            class="site-wrap"
+            style="
+                display: grid;
+                grid-template-columns: repeat(12, minmax(0, 1fr));
+                gap: 14px;
+            "
+        >
+            <img
+                class="tilt-card rot-1 reveal"
+                src="{% static 'images/factory-1.jpg' %}"
+                alt=""
+                style="
+                    grid-column: span 3;
+                    height: 220px;
+                    object-fit: cover;
+                    width: 100%;
+                "
+            />
+            <img
+                class="tilt-card rot-2 reveal"
+                src="{% static 'images/factory-2.jpg' %}"
+                alt=""
+                style="
+                    grid-column: span 3;
+                    height: 260px;
+                    object-fit: cover;
+                    width: 100%;
+                "
+            />
+            <img
+                class="tilt-card rot-3 reveal"
+                src="{% static 'images/factory-3.jpg' %}"
+                alt=""
+                style="
+                    grid-column: span 3;
+                    height: 220px;
+                    object-fit: cover;
+                    width: 100%;
+                "
+            />
+            <img
+                class="tilt-card rot-1 reveal"
+                src="{% static 'images/factory-4.jpg' %}"
+                alt=""
+                style="
+                    grid-column: span 3;
+                    height: 260px;
+                    object-fit: cover;
+                    width: 100%;
+                "
+            />
+        </div>
+    </section>
+</main>
+
+{% endblock %}

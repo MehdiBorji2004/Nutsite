@@ -1,0 +1,71 @@
+<!-- prettier-ignore -->
+{% extends "base.html" %}
+{% load static %}
+{% load jformat %}
+{% load persian_tools %}
+
+{% block title %}اخبار | خشکبار آقامحمدزاده{% endblock %}
+{% block meta_description %}آخرین اخبار و رویدادهای خشکبار آقامحمدزاده{% endblock %}
+
+{% block content %}
+<main>
+    <section class="scene">
+        <div class="site-wrap">
+            <div class="reveal" style="margin-bottom: 18px">
+                <p class="kicker">LATEST UPDATES</p>
+                <h1
+                    class="hero-title"
+                    style="font-size: clamp(1.8rem, 4vw, 3.6rem)"
+                >
+                    اخبار و <span class="gold-noise">رویدادها</span>
+                </h1>
+                <p class="hero-sub" style="margin-top: 0.8rem">
+                    تازه‌ترین اتفاقات، دستاوردها و فعالیت‌های مجموعه
+                </p>
+            </div>
+
+            {% if items %}
+            <div class="news-grid">
+                {% for n in items %}
+                <a
+                    href="{% url 'news_detail' n.slug %}"
+                    class="news-card reveal"
+                >
+                    {% if n.cover %}
+                    <img src="{{ n.cover.url }}" alt="{{ n.title }}" />
+                    {% else %}
+                    <div style="height: 200px; background: #efe2cd"></div>
+                    {% endif %}
+                    <div class="content">
+                        <div class="date">
+                            {{ n.published_at|jformat:"%Y/%m/%d"|fa_num }}
+                        </div>
+                        <h3 class="line-clamp-2">{{ n.title }}</h3>
+                        {% if n.summary %}
+                        <p
+                            style="
+                                margin: 0.45rem 0 0;
+                                color: #7b7268;
+                                font-size: 0.88rem;
+                                line-height: 1.9;
+                            "
+                            class="line-clamp-2"
+                        >
+                            {{ n.summary }}
+                        </p>
+                        {% endif %}
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="news-card" style="grid-column: span 12; padding: 20px">
+                هنوز خبری ثبت نشده است.
+            </div>
+            {% endif %}
+        </div>
+        <div class="bg-word">NEWS</div>
+    </section>
+</main>
+
+{% endblock %}

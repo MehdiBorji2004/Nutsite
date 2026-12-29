@@ -1,0 +1,164 @@
+<!-- prettier-ignore -->
+{% extends "base.html" %}
+{% load static %}
+{% load jformat %}
+{% load persian_tools %}
+
+{% block title %}{{ item.title }} | اخبار خشکبار آقامحمدزاده{% endblock %}
+{% block meta_description %}{{ item.summary|default:item.title }}{% endblock %}
+
+{% block content %}
+<main>
+    <section class="scene">
+        <div class="site-wrap">
+            <div class="reveal" style="margin-bottom: 16px">
+                <a
+                    href="{% url 'news_list' %}"
+                    style="
+                        text-decoration: none;
+                        color: #8d6a35;
+                        font-weight: 700;
+                    "
+                    >← بازگشت به اخبار</a
+                >
+            </div>
+
+            <article class="reveal prod-card news-article-pro">
+                <div class="news-top">
+                    {% if item.cover %}
+                    <div class="news-cover-wrap">
+                        <img
+                            src="{{ item.cover.url }}"
+                            alt="{{ item.title }}"
+                            class="news-cover-full"
+                        />
+                    </div>
+                    {% endif %}
+
+                    <div class="news-meta-wrap">
+                        <p class="kicker" style="margin: 0">NEWS ARTICLE</p>
+                        <h1
+                            class="hero-title"
+                            style="
+                                font-size: clamp(1.5rem, 3.4vw, 3rem);
+                                margin-top: 8px;
+                            "
+                        >
+                            <span class="gold-noise">{{ item.title }}</span>
+                        </h1>
+                        <p
+                            style="
+                                margin: 0.5rem 0 0;
+                                color: #8b8277;
+                                font-size: 0.85rem;
+                            "
+                        >
+                            <!-- prettier-ignore -->
+                            تاریخ انتشار: {{ item.published_at|jformat:"%Y/%m/%d"|fa_num }}
+                        </p>
+
+                        {% if item.summary %}
+                        <p
+                            style="
+                                margin: 1rem 0 0;
+                                color: #645d54;
+                                line-height: 2;
+                            "
+                        >
+                            {{ item.summary }}
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if item.body %}
+                <div class="news-body-pro">{{ item.body|linebreaksbr }}</div>
+                {% endif %} {% if item.gallery.all %}
+                <section class="news-gallery-pro">
+                    <h3>گالری تصاویر</h3>
+                    <div class="news-gallery-mini">
+                        {% if item.cover %}
+                        <button
+                            type="button"
+                            class="gallery-thumb"
+                            data-gallery-index="0"
+                            data-gallery-src="{{ item.cover.url }}"
+                        >
+                            <img
+                                src="{{ item.cover.url }}"
+                                alt="{{ item.title }}"
+                            />
+                        </button>
+                        {% endif %} {% for g in item.gallery.all %}
+                        <button
+                            type="button"
+                            class="gallery-thumb"
+                            data-gallery-index="{% if item.cover %}{{ forloop.counter }}{% else %}{{ forloop.counter0 }}{% endif %}"
+                            data-gallery-src="{{ g.image.url }}"
+                        >
+                            <img
+                                src="{{ g.image.url }}"
+                                alt="{{ item.title }}"
+                            />
+                        </button>
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endif %}
+            </article>
+
+            <!-- lightbox -->
+            <div id="newsLightbox" class="news-lightbox" aria-hidden="true">
+                <button class="lb-close" type="button" aria-label="بستن">
+                    ×
+                </button>
+                <button class="lb-nav lb-prev" type="button" aria-label="قبلی">
+                    ‹
+                </button>
+                <img id="lbImage" src="" alt="gallery image" />
+                <button class="lb-nav lb-next" type="button" aria-label="بعدی">
+                    ›
+                </button>
+            </div>
+        </div>
+        <div class="bg-word">ARTICLE</div>
+    </section>
+
+    <section class="scene" style="padding-top: 0">
+        <div class="site-wrap">
+            <div class="section-head reveal">
+                <h2>مطالب مرتبط</h2>
+                <a href="{% url 'news_list' %}">مشاهده همه ←</a>
+            </div>
+
+            {% if related_items %}
+            <div class="news-grid">
+                {% for n in related_items %}
+                <a
+                    href="{% url 'news_detail' n.slug %}"
+                    class="news-card reveal"
+                >
+                    {% if n.cover %}
+                    <img src="{{ n.cover.url }}" alt="{{ n.title }}" />
+                    {% else %}
+                    <div style="height: 200px; background: #efe2cd"></div>
+                    {% endif %}
+                    <div class="content">
+                        <div class="date">
+                            {{ n.published_at|jformat:"%Y/%m/%d"|fa_num }}
+                        </div>
+                        <h3 class="line-clamp-2">{{ n.title }}</h3>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="news-card" style="grid-column: span 12; padding: 20px">
+                خبر مرتبطی وجود ندارد.
+            </div>
+            {% endif %}
+        </div>
+    </section>
+</main>
+
+{% endblock %}

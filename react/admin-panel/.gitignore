@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+.DS_Store
+
+# Playwright artifacts and local E2E credentials
+playwright-report/
+test-results/
+playwright/.cache/
+.env.e2e

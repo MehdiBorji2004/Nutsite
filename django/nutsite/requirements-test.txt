@@ -1,0 +1,5 @@
+# Use the same application runtime dependencies for tests and production.
+-r requirements-production.txt
+
+# Optional coverage reporting for backend test runs.
+coverage>=7.6,<8

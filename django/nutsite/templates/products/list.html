@@ -1,0 +1,82 @@
+<!-- prettier-ignore -->
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}محصولات | خشکبار آقامحمدزاده{% endblock %}
+{% block meta_description %}لیست محصولات خشکبار آقامحمدزاده{% endblock %}
+
+{% block content %}
+<main>
+    <section class="scene">
+        <div class="site-wrap">
+            <div class="reveal" style="margin-bottom: 16px">
+                <p class="kicker">PRODUCT CATALOG</p>
+                <h1
+                    class="hero-title"
+                    style="font-size: clamp(1.8rem, 4vw, 3.6rem)"
+                >
+                    مجموعه <span class="gold-noise">محصولات</span>
+                </h1>
+                <p class="hero-sub" style="margin-top: 0.8rem">
+                    انتخاب دسته‌بندی و مشاهده جزئیات هر محصول
+                </p>
+            </div>
+
+            <!-- Category Filter -->
+            <div
+                class="reveal"
+                style="
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 8px;
+                    margin: 18px 0 24px;
+                "
+            >
+                <a
+                    href="{% url 'product_list' %}"
+                    class="btn-alt"
+                    style="{% if not active_category %}background:linear-gradient(90deg,var(--gold2),var(--gold));color:#fff;border-color:transparent;{% endif %}"
+                >
+                    همه محصولات
+                </a>
+
+                {% for c in categories %}
+                <a
+                    href="{% url 'product_list' %}?category={{ c.slug }}"
+                    class="btn-alt"
+                    style="{% if active_category == c.slug %}background:linear-gradient(90deg,var(--gold2),var(--gold));color:#fff;border-color:transparent;{% endif %}"
+                >
+                    {{ c.name }}
+                </a>
+                {% endfor %}
+            </div>
+
+            {% if products %}
+            <div class="products-grid">
+                {% for p in products %}
+                <a
+                    href="{% url 'product_detail' p.slug %}"
+                    class="prod-card reveal {% cycle 'span-4 rot-1' 'span-4 rot-2' 'span-4 rot-3' %}"
+                >
+                    <img src="{{ p.image.url }}" alt="{{ p.name }}" />
+                    <div class="meta">
+                        <div class="cat">{{ p.category.name }}</div>
+                        <h3>{{ p.name }}</h3>
+                        {% if p.short_desc %}
+                        <p class="line-clamp-2">{{ p.short_desc }}</p>
+                        {% endif %}
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="prod-card" style="padding: 20px">
+                محصولی در این دسته‌بندی یافت نشد.
+            </div>
+            {% endif %}
+        </div>
+        <div class="bg-word">PRODUCTS</div>
+    </section>
+</main>
+
+{% endblock %}

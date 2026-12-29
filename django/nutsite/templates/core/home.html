@@ -1,0 +1,236 @@
+<!-- prettier-ignore -->
+{% extends "base.html" %}
+{% load static %}
+{% load jformat %}
+{% load persian_tools %}
+
+{% block title %}خشکبار آقامحمدزاده{% endblock %}
+{% block meta_description %}معرفی شرکت و کارخانه خشکبار آقامحمدزاده، محصولات منتخب، اخبار و ارتباط با ما{% endblock %}
+
+{% block content %}
+
+<div class="progress-wrap desk-only">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<main class="snap-wrap">
+    <!-- Hero -->
+    <section class="scene" id="s1">
+        <div
+            class="site-wrap parallax-wrap"
+            style="
+                display: grid;
+                grid-template-columns: repeat(12, minmax(0, 1fr));
+                gap: 24px;
+                align-items: center;
+            "
+        >
+            <div
+                class="reveal p-layer"
+                data-depth="14"
+                style="grid-column: span 7"
+            >
+                {% if site.tagline %}
+                <p class="kicker">{{ site.tagline }}</p>
+                {% else %}
+                <p class="kicker">کارخانه خشکبار آقامحمدزاده</p>
+                {% endif %}
+                <h1 class="hero-title">
+                    <span class="stroke">تولید</span><br />
+                    <span class="gold-noise">عرضه</span><br />
+                    <span>صادرات</span>
+                </h1>
+                <p class="hero-sub">
+                    خشکبار آقامحمدزاده ترکیبی از کیفیت اصیل، انتخاب دقیق مواد
+                    اولیه، فرآوری استاندارد و بسته‌بندی حرفه‌ای است.
+                </p>
+                <div class="btn-row">
+                    <a href="{% url 'product_list' %}" class="btn-main magnetic"
+                        >مشاهده محصولات</a
+                    >
+                    <a href="{% url 'about' %}" class="btn-alt magnetic"
+                        >روایت ما</a
+                    >
+                </div>
+
+                <div class="stats-grid reveal">
+                    <div class="stat" style="grid-column: span 3">
+                        <b>+۲۰</b>
+                        <p>تنوع محصول</p>
+                    </div>
+                    <div class="stat" style="grid-column: span 3">
+                        <b>QC</b>
+                        <p>کنترل کیفیت</p>
+                    </div>
+                    <div class="stat" style="grid-column: span 3">
+                        <b>Export</b>
+                        <p>صادرات بین المللی</p>
+                    </div>
+                    <div class="stat" style="grid-column: span 3">
+                        <b>Premium</b>
+                        <p>بسته‌بندی حرفه‌ای</p>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="reveal p-layer"
+                data-depth="24"
+                style="grid-column: span 5"
+            >
+                <div class="tilt-card rot-2">
+                    <img
+                        src="{% static 'images/hero-nuts.jpg' %}"
+                        alt="خشکبار"
+                        style="width: 100%; height: 70vh; object-fit: cover"
+                    />
+                </div>
+            </div>
+        </div>
+        <div class="bg-word">AGHAMOHAMMADZADEH</div>
+    </section>
+
+    <!-- Featured products -->
+    <section class="scene" id="s2">
+        <div class="site-wrap">
+            <div class="section-head reveal">
+                <h2>محصولات پرطرفدار</h2>
+                <a href="{% url 'product_list' %}">مشاهده همه ←</a>
+            </div>
+
+            {% if featured_products %}
+            <div class="home-products-grid">
+                {% for p in featured_products %}
+                <a
+                    href="{% url 'product_detail' p.slug %}"
+                    class="prod-card reveal home-prod-card"
+                >
+                    <img src="{{ p.image.url }}" alt="{{ p.name }}" />
+                    <div class="meta">
+                        <div class="cat">{{ p.category.name }}</div>
+                        <h3>{{ p.name }}</h3>
+                        {% if p.short_desc %}
+                        <p class="line-clamp-2">{{ p.short_desc }}</p>
+                        {% endif %}
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="prod-card" style="padding: 20px">
+                محصولی ثبت نشده است.
+            </div>
+            {% endif %}
+        </div>
+        <div class="bg-word">PRODUCTS</div>
+    </section>
+
+    <!-- Factory story -->
+    <section class="scene" id="s3">
+        <div
+            class="site-wrap"
+            style="
+                display: grid;
+                grid-template-columns: repeat(12, minmax(0, 1fr));
+                gap: 20px;
+                align-items: center;
+            "
+        >
+            <div class="reveal" style="grid-column: span 6">
+                <div class="section-head" style="margin-bottom: 8px">
+                    <h2>به‌مثابه یک آزمایشگاه کیفیت</h2>
+                </div>
+                <p class="hero-sub" style="margin-top: 0.6rem">
+                    از انتخاب مواد اولیه تا فرآیند فرآوری و بسته‌بندی نهایی،
+                    تمرکز ما بر ثبات کیفیت، دقت اجرایی و ارائه محصولی قابل
+                    اعتماد است.
+                </p>
+                <div class="btn-row">
+                    <a href="{% url 'about' %}" class="btn-main magnetic"
+                        >بیشتر درباره ما بدانید</a
+                    >
+                </div>
+            </div>
+
+            <div
+                class="reveal"
+                style="
+                    grid-column: span 6;
+                    display: grid;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 12px;
+                "
+            >
+                {% for fi in factory_images %}
+                <img
+                    class="tilt-card {% cycle 'rot-1' 'rot-2' 'rot-3' 'rot-1' %} factory-img {{ fi.orientation }}"
+                    src="{{ fi.image.url }}"
+                    alt="{{ fi.title|default:'factory image' }}"
+                />
+                {% empty %}
+                <img
+                    class="tilt-card rot-1 factory-img landscape"
+                    src="{% static 'images/factory-1.jpg' %}"
+                    alt=""
+                />
+                <img
+                    class="tilt-card rot-2 factory-img portrait"
+                    src="{% static 'images/factory-2.jpg' %}"
+                    alt=""
+                />
+                <img
+                    class="tilt-card rot-3 factory-img landscape"
+                    src="{% static 'images/factory-3.jpg' %}"
+                    alt=""
+                />
+                <img
+                    class="tilt-card rot-1 factory-img portrait"
+                    src="{% static 'images/factory-4.jpg' %}"
+                    alt=""
+                />
+                {% endfor %}
+            </div>
+        </div>
+        <div class="bg-word">ABOUT</div>
+    </section>
+
+    <!-- News -->
+    <section class="scene" id="s4">
+        <div class="site-wrap">
+            <div class="section-head reveal">
+                <h2>اخبار و رویدادها</h2>
+                <a href="{% url 'news_list' %}">آرشیو اخبار ←</a>
+            </div>
+
+            {% if latest_news %}
+            <div class="news-grid">
+                {% for n in latest_news %}
+                <a
+                    href="{% url 'news_detail' n.slug %}"
+                    class="news-card reveal"
+                >
+                    {% if n.cover %}
+                    <img src="{{ n.cover.url }}" alt="{{ n.title }}" />
+                    {% else %}
+                    <div style="height: 200px; background: #efe2cd"></div>
+                    {% endif %}
+                    <div class="content">
+                        <div class="date">
+                            {{ n.published_at|jformat:"%Y/%m/%d"|fa_num }}
+                        </div>
+                        <h3 class="line-clamp-2">{{ n.title }}</h3>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="news-card" style="grid-column: span 12; padding: 20px">
+                هنوز خبری ثبت نشده است.
+            </div>
+            {% endif %}
+        </div>
+        <div class="bg-word">NEWS</div>
+    </section>
+</main>
+
+{% endblock %}

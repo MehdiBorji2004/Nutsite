@@ -1,0 +1,86 @@
+{% load static %}
+<header class="float-nav">
+    <div class="site-wrap">
+        <div class="float-nav-inner">
+            <a
+                href="{% url 'home' %}"
+                class="brand-mini"
+                style="text-decoration: none; color: inherit"
+            >
+                {% if site.logo %}
+                <img src="{{ site.logo.url }}" alt="لوگو" />
+                {% else %}
+                <img
+                    src="{% static 'images/logo-placeholder.png' %}"
+                    alt="لوگو"
+                />
+                {% endif %}
+                <div>
+                    {% if site.brand_name %}
+                    <h2 class="brand-title">{{ site.brand_name }}</h2>
+                    {% else %}
+                    <h2 class="brand-title">خشکبار آقامحمدزاده</h2>
+                    {% endif %}
+                </div>
+            </a>
+
+            <nav class="nav-list">
+                <a
+                    href="{% url 'home' %}"
+                    class="{% if request.path == '/' %}active{% endif %}"
+                    >خانه</a
+                >
+                <a
+                    href="{% url 'about' %}"
+                    class="{% if request.path|slice:':7' == '/about/' %}active{% endif %}"
+                    >درباره ما</a
+                >
+                <a
+                    href="{% url 'product_list' %}"
+                    class="{% if request.path|slice:':10' == '/products/' %}active{% endif %}"
+                    >محصولات</a
+                >
+                <a
+                    href="{% url 'news_list' %}"
+                    class="{% if request.path|slice:':6' == '/news/' %}active{% endif %}"
+                    >اخبار</a
+                >
+                <a
+                    href="{% url 'contact' %}"
+                    class="{% if request.path|slice:':9' == '/contact/' %}active{% endif %}"
+                    >تماس با ما</a
+                >
+            </nav>
+
+            <button id="menuBtn" class="mob-btn">منو</button>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu">
+            <a
+                href="{% url 'home' %}"
+                class="{% if request.path == '/' %}active{% endif %}"
+                >خانه</a
+            >
+            <a
+                href="{% url 'about' %}"
+                class="{% if request.path|slice:':7' == '/about/' %}active{% endif %}"
+                >درباره ما</a
+            >
+            <a
+                href="{% url 'product_list' %}"
+                class="{% if request.path|slice:':10' == '/products/' %}active{% endif %}"
+                >محصولات</a
+            >
+            <a
+                href="{% url 'news_list' %}"
+                class="{% if request.path|slice:':6' == '/news/' %}active{% endif %}"
+                >اخبار</a
+            >
+            <a
+                href="{% url 'contact' %}"
+                class="{% if request.path|slice:':9' == '/contact/' %}active{% endif %}"
+                >تماس با ما</a
+            >
+        </div>
+    </div>
+</header>
